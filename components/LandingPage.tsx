@@ -63,6 +63,14 @@ export default function LandingPage({ route }: { route: RouteContent }) {
       </section>
         ))}
       </article>
+      {!isFr && ['prepare-image-ai-check', 'content-credentials-checker', 'how-to-read-ai-detector-results'].includes(route.slug) && (
+        <aside className="card">
+          <h2>Working with original photos?</h2>
+          {route.slug !== 'how-to-read-ai-detector-results' && <p><a href="/guides/import-sd-card-iphone-originals.html">Import originals from an SD card to an iPhone</a></p>}
+          {route.slug !== 'content-credentials-checker' && <p><a href="/guides/fastfoto-ff-680w-handwriting.html">Keep handwritten notes with scanned photos</a></p>}
+        </aside>
+      )}
+
       {(route.slug === 'fr/kit-verification-ia' || route.slug === 'ai-verification-kit') && (
         <Waitlist locale={route.locale} type="kit" />
       )}

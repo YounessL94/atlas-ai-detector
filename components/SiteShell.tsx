@@ -42,6 +42,7 @@ export default function SiteShell({ locale, children }: { locale: Locale; childr
         <main id="main" className="container">{children}</main>
         <footer className="footer">
           <nav className="footer-nav">
+            {!isFr && <a href="/guides/field-guides.html">Field guides</a>}
             <Link href={isFr ? '/fr/detecteur-ia' : '/ai-detector'}>{isFr ? 'Détecteur IA' : 'AI Detector'}</Link>
             <Link href={isFr ? '/fr/detecteur-video-ia' : '/ai-video-detector'}>{isFr ? 'Vidéo IA (bêta)' : 'AI Video (beta)'}</Link>
             <Link href={isFr ? '/fr/kit-verification-ia' : '/ai-verification-kit'}>{isFr ? 'Kit pratique' : 'Practical kit'}</Link>

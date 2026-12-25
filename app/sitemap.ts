@@ -4,7 +4,7 @@ import { allRoutes, absUrl, hreflang } from '@/lib/seo';
 const LAST_MODIFIED = new Date('2026-10-18');
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return allRoutes().map((route) => {
+  const existing: MetadataRoute.Sitemap = allRoutes().map((route) => {
     const { en, fr } = hreflang(route);
     const isLegal = route.toolType === 'privacy' || route.toolType === 'terms';
     return {
@@ -15,4 +15,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages: { en, fr } }
     };
   });
+  const guides = [
+    "/guides/field-guides.html",
+    "/guides/import-sd-card-iphone-originals.html",
+    "/guides/fastfoto-ff-680w-handwriting.html",
+    "/guides/t7-shield-2tb-photo-backup.html",
+    "/guides/128gb-sdxc-raw-jpeg-capacity.html",
+    "/guides/phone-tripod-reference-video.html",
+    "/guides/document-voice-interview.html",
+    "/guides/usb-webcam-reference-clips.html",
+    "/guides/fact-check-viral-video.html",
+    "/guides/verify-ai-citations.html",
+    "/guides/document-photo-edits.html"
+];
+  return [...existing, ...guides.map(path => ({ url: new URL(path, absUrl("")).href }))];
 }
